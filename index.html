@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>DPL MelaPulse X1 - Thiết Bị Trị Nám & Tái Tạo Da Chuyên Nghiệp Cho Spa</title>
+  <meta name="description" content="Khám phá DPL MelaPulse X1 - Máy xóa nám, tàn nhang công nghệ DPL xung hẹp hàng đầu. An toàn, hiệu quả vượt trội, bảo hành chính hãng và chuyển giao công nghệ miễn phí.">
+  <meta name="keywords" content="máy xóa nám dpl, máy trị tàn nhang dpl, công nghệ dpl, thiết bị thẩm mỹ spa, melapulse x1">
+  <meta name="author" content="MelaPulse Medical">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DPL MelaPulse X1 - Máy Xóa Nám & Tàn Nhang Đẳng Cấp Thẩm Mỹ Viện">
+  <meta property="og:description" content="Công nghệ ánh sáng xung hẹp đột phá trị dứt điểm sắc tố chỉ sau 1 liệu trình ngắn. Chứng nhận FDA Hoa Kỳ.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22url(%23g)%22/><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%23FFE8A3%22/><stop offset=%22100%25%22 stop-color=%22%23D4AF37%22/></linearGradient></defs><circle cx=%2250%22 cy=%2250%22 r=%2230%22 fill=%22none%22 stroke=%22white%22 stroke-width=%228%22/><path d=%22M50,20 L50,80 M20,50 L80,50%22 stroke=%22white%22 stroke-width=%228%22/></svg>">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- CDN scripts for React and HTM (Babel-free React compiler) -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+</head>
+<body>
+
+  <!-- Background Glow Orbs -->
+  <div class="bg-glow-container" aria-hidden="true">
+    <div class="glow-orb-1"></div>
+    <div class="glow-orb-2"></div>
+    <div class="glow-orb-3"></div>
+  </div>
+
+  <!-- React Mount Point -->
+  <div id="root"></div>
+
+  <!-- React Code using Native JS & HTM -->
+  <script>
+    const { useState, useEffect, useRef } = React;
+    
+    // Bind HTM to React's createElement to write JSX-like code natively
+    const html = htm.bind(React.createElement);
+    const Fragment = React.Fragment;
+
+    // --- Custom SVG Icons for Clean UI ---
+    const IconZap = ({ size = 20 }) => html`
+      <svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    `;
+    const IconShield = ({ size = 20 }) => html`
+      <svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    `;
+    const IconAward = ({ size = 20 }) => html`
+      <svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+    `;
+    const IconSparkles = ({ size = 20 }) => html`
+      <svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+    `;
+    const IconStar = ({ size = 18 }) => html`
+      <svg width=${size} height=${size} viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    `;
+    const IconCheck = ({ size = 18, color = "currentColor" }) => html`
+      <svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke=${color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    `;
+    const IconChevronDown = ({ size = 20 }) => html`
+      <svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    `;
+    const IconArrowRight = ({ size = 18 }) => html`
+      <svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    `;
+    const IconPhone = ({ size = 18 }) => html`
+      <svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    `;
+    const IconMail = ({ size = 18 }) => html`
+      <svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    `;
+    const IconMapPin = ({ size = 18 }) => html`
+      <svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    `;
+
+    // --- Component: Navbar ---
+    function Navbar() {
+      const [isScrolled, setIsScrolled] = useState(false);
+
+      useEffect(() => {
+        const handleScroll = () => {
+          if (window.scrollY > 20) {
+            setIsScrolled(true);
+          } else {
+            setIsScrolled(false);
+          }
+        };
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+      }, []);
+
+      return html`
+        <header className=${`navbar-header ${isScrolled ? "scrolled" : ""}`}>
+          <div className="container navbar-container">
+            <a href="#" className="logo" id="nav-logo">
+              <div className="logo-icon" aria-hidden="true">
+                <${IconSparkles} size=${20} />
+              </div>
+              <span>MelaPulse<span className="gradient-text-gold">X1</span></span>
+            </a>
+            <nav>
+              <ul className="nav-links">
+                <li><a href="#technology" className="nav-link">Công nghệ DPL</a></li>
+                <li><a href="#clinical-results" className="nav-link">Kết quả lâm sàng</a></li>
+                <li><a href="#simulator" className="nav-link">Giả lập soi da</a></li>
+                <li><a href="#specifications" className="nav-link">Thông số</a></li>
+                <li><a href="#faq" className="nav-link">Hỏi đáp</a></li>
+              </ul>
+            </nav>
+            <div>
+              <a href="#consultation" className="btn btn-primary nav-cta" id="nav-cta-btn" style=${{padding: '10px 20px', fontSize: '0.85rem'}}>
+                Nhận Báo Giá
+              </a>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    // --- Component: Hero ---
+    function Hero() {
+      return html`
+        <section className="hero" id="hero">
+          <div className="container hero-grid">
+            <div className="hero-content">
+              <span className="section-tag">Tiêu chuẩn spa y khoa thế hệ mới</span>
+              <h1 className="hero-title">
+                Xóa Nám, Tàn Nhang <br/>
+                Bằng <span className="gradient-text-gold">Ánh Sáng Xung Hẹp DPL</span>
+              </h1>
+              <p className="hero-desc">
+                Hệ thống thẩm mỹ cao cấp <strong>DPL MelaPulse X1</strong> sử dụng dải xung quang học hẹp chỉ 500-600nm, đi sâu phá hủy hắc tố Melanin chọn lọc mà không làm đau rát, tổn thương bề mặt da.
+              </p>
+              
+              <div className="hero-badges">
+                <div className="hero-badge-item">
+                  <${IconShield} size=${16} />
+                  <span>Chứng nhận FDA Hoa Kỳ</span>
+                </div>
+                <div className="hero-badge-item">
+                  <${IconAward} size=${16} />
+                  <span>Cam kết chính hãng 100%</span>
+                </div>
+                <div className="hero-badge-item">
+                  <${IconZap} size=${16} />
+                  <span>Chuyển giao công nghệ 0đ</span>
+                </div>
+              </div>
+
+              <div className="hero-actions">
+                <a href="#consultation" className="btn btn-primary" id="hero-primary-cta">
+                  Tư vấn & Nhận ưu đãi <${IconArrowRight} size=${16} />
+                </a>
+                <a href="#simulator" className="btn btn-secondary" id="hero-secondary-cta">
+                  Thử giả lập điều trị
+                </a>
+              </div>
+            </div>
+
+            <!-- Virtual 3D Machine Rendering Mockup using CSS -->
+            <div className="hero-visual">
+              <div className="hero-visual-bg"></div>
+              <div className="machine-mockup-wrapper">
+                <div className="machine-body">
+                  <div className="machine-screen">
+                    <div className="machine-screen-glow"></div>
+                    <div className="machine-screen-text">DPL ACTIVE SYSTEM</div>
+                    <svg className="machine-screen-wave" viewBox="0 0 100 20">
+                      <path d="M0,10 Q10,2 20,10 T40,10 T60,10 T80,10 T100,10" />
+                    </svg>
+                  </div>
+                  
+                  <div className="machine-nozzle-holder">
+                    <div className="machine-nozzle active" title="DPL Pigment Handpiece"></div>
+                    <div className="machine-nozzle" title="DPL Rejuvenation Handpiece"></div>
+                  </div>
+                  
+                  <div className="machine-logo">
+                    MelaPulse <span>X1</span>
+                  </div>
+                  
+                  <div className="machine-wheel-base"></div>
+                </div>
+                
+                <span className="machine-badge">Công Nghệ Đức</span>
+                <h4 style=${{marginTop: '16px', fontWeight: '800'}} className="gradient-text-gold">DPL MelaPulse X1</h4>
+                <p style=${{fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '4px'}}>
+                  Hệ thống xung lọc phổ hẹp trị nám chuyên sâu
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- Component: Before & After Image Slider ---
+    function BeforeAfterSlider() {
+      const [sliderPosition, setSliderPosition] = useState(50);
+      const containerRef = useRef(null);
+
+      const handleMove = (clientX) => {
+        if (!containerRef.current) return;
+        const rect = containerRef.current.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+        setSliderPosition(percentage);
+      };
+
+      const handleMouseMove = (e) => {
+        if (e.buttons === 1) { // Left click held down
+          handleMove(e.clientX);
+        }
+      };
+
+      const handleTouchMove = (e) => {
+        if (e.touches.length > 0) {
+          handleMove(e.touches[0].clientX);
+        }
+      };
+
+      return html`
+        <section className="compare-section" id="clinical-results">
+          <div className="container compare-grid">
+            
+            <!-- Custom Drag-and-Drop Before/After Image Simulation -->
+            <div 
+              className="before-after-slider" 
+              ref=${containerRef}
+              onMouseMove=${handleMouseMove}
+              onTouchMove=${handleTouchMove}
+              onMouseDown=${(e) => handleMove(e.clientX)}
+            >
+              <!-- After Treatment (Background) - Visual representation of clear skin -->
+              <div className="slider-img slider-img-after" style=${{
+                backgroundImage: 'linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url("https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80")',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                width: '100%',
+                height: '100%'
+              }}></div>
+              
+              <!-- Before Treatment (Foreground) - Visual representation of skin with spots -->
+              <div className="slider-img slider-img-before" style=${{
+                backgroundImage: 'linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)), url("https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80")',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                width: '100%',
+                height: '100%',
+                clipPath: `polygon(0 0, ${sliderPosition}% 0, ${sliderPosition}% 100%, 0 100%)`
+              }}>
+                <!-- Fake simulated freckles overlay using SVG/CSS points just to illustrate -->
+                <div style=${{
+                  position: 'absolute',
+                  top: '0', left: '0', right: '0', bottom: '0',
+                  backgroundImage: 'radial-gradient(#8b5a2b 1px, transparent 1.5px)',
+                  backgroundSize: '15px 15px',
+                  opacity: 0.7,
+                  mixBlendMode: 'multiply',
+                  pointerEvents: 'none'
+                }}></div>
+              </div>
+
+              <!-- Labels -->
+              <div className="slider-label slider-label-before">Trước điều trị</div>
+              <div className="slider-label slider-label-after">Sau 3 buổi DPL</div>
+
+              <!-- Drag bar and Handle button -->
+              <div className="slider-handle-bar" style=${{ left: `${sliderPosition}%` }}></div>
+              <div 
+                className="slider-handle-button" 
+                style=${{ left: `${sliderPosition}%` }}
+                aria-label="Kéo để so sánh"
+              >
+                <span>◀▶</span>
+              </div>
+            </div>
+
+            <!-- Content details -->
+            <div>
+              <span className="section-tag">Kiểm chứng lâm sàng</span>
+              <h2 style=${{ fontSize: '2.5rem', marginBottom: '20px', textAlign: 'left' }}>
+                Hiệu Quả Thực Tế Đã Được <span className="gradient-text-gold">Chứng Minh</span>
+              </h2>
+              <p style=${{ color: 'var(--text-muted)', marginBottom: '32px' }}>
+                Hình ảnh lâm sàng của khách hàng sau 3 buổi điều trị nám nông và tàn nhang bằng DPL MelaPulse X1. Nhờ công nghệ xung ánh sáng hẹp thông minh:
+              </p>
+
+              <ul className="compare-bullets">
+                <li className="compare-bullet-item">
+                  <div className="compare-bullet-icon"><${IconCheck} size=${14} /></div>
+                  <div>
+                    <h4>Loại bỏ hắc tố đen đến 95%</h4>
+                    <p>Hấp thụ hắc tố melanin biểu bì và chân sâu hiệu quả rõ rệt sau lần đi máy đầu tiên.</p>
+                  </div>
+                </li>
+                <li className="compare-bullet-item">
+                  <div className="compare-bullet-icon"><${IconCheck} size=${14} /></div>
+                  <div>
+                    <h4>Khôi phục nền da căng mịn</h4>
+                    <p>Khác biệt so với laser bào mòn, ánh sáng DPL kích thích tăng sinh collagen làm dày và trẻ hóa tầng biểu bì da.</p>
+                  </div>
+                </li>
+                <li className="compare-bullet-item">
+                  <div className="compare-bullet-icon"><${IconCheck} size=${14} /></div>
+                  <div>
+                    <h4>Không cần nghỉ dưỡng co vảy</h4>
+                    <p>Tia sáng không xâm lấn trực tiếp, khách hàng có thể trang điểm và làm việc ngay sau liệu trình.</p>
+                  </div>
+                </li>
+              </ul>
+
+              <a href="#consultation" className="btn btn-primary" id="compare-cta-btn">
+                Nhận Phác Đồ Tư Vấn Spa
+              </a>
+            </div>
+
+          </div>
+        </section>
+      `;
+    }
+
+    // --- Component: Technology Overview (DPL vs IPL) ---
+    function TechnologyOverview() {
+      return html`
+        <section className="tech-section" id="technology">
+          <div className="container tech-grid">
+            <div>
+              <span className="section-tag">Công nghệ ánh sáng xung hẹp</span>
+              <h2 style=${{ fontSize: '2.5rem', marginBottom: '20px', textAlign: 'left' }}>
+                Tại Sao DPL Thay Thế Hoàn Toàn <span className="gradient-text-gold">IPL Truyền Thống?</span>
+              </h2>
+              <p style=${{ color: 'var(--text-muted)', marginBottom: '24px' }}>
+                IPL thế hệ cũ phát ra dải ánh sáng rộng (500nm - 1200nm) gây phân tán năng lượng và dễ dẫn đến bỏng rát do hấp thụ nhiệt dư thừa. 
+              </p>
+              <p style=${{ color: 'var(--text-muted)', marginBottom: '32px' }}>
+                <strong>DPL (Dynamic Pulsed Light)</strong> tối ưu hóa bước sóng hẹp chính xác (500-600nm hoặc 550-650nm) giúp tập trung 100% năng lượng vào đích điều trị melanin và sắc tố máu, mang lại tốc độ hồi phục nhanh gấp 3 lần.
+              </p>
+              
+              <div style=${{ display: 'flex', gap: '20px' }}>
+                <div style=${{ flex: 1, padding: '16px', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
+                  <h4 style=${{ color: 'var(--color-cyan)', fontSize: '1rem', marginBottom: '8px' }}>Chế độ làm mát Sapphire</h4>
+                  <p style=${{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Hạ nhiệt bề mặt tay cầm xuống -4°C tức thì, bảo vệ da an toàn tuyệt đối.</p>
+                </div>
+                <div style=${{ flex: 1, padding: '16px', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid var(--border-light)' }}>
+                  <h4 style=${{ color: 'var(--color-gold-light)', fontSize: '1rem', marginBottom: '8px' }}>Tần số xung siêu tốc</h4>
+                  <p style=${{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Tốc độ phát xung lên tới 10Hz, giúp rút ngắn 50% thời gian thực hiện của kỹ thuật viên.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div className="glass-card gold-border" style=${{ padding: '32px' }}>
+              <h3 style=${{ fontSize: '1.25rem', marginBottom: '20px', color: 'white', textAlign: 'center' }}>So Sánh Tính Năng Trị Sắc Tố</h3>
+              <table className="tech-table">
+                <thead>
+                  <tr>
+                    <th>Đặc tính</th>
+                    <th>IPL Truyền Thống</th>
+                    <th className="tech-highlight-col" style=${{color: 'var(--color-cyan)'}}>DPL MelaPulse X1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Dải bước sóng</td>
+                    <td>Rộng (500nm - 1200nm)</td>
+                    <td className="tech-highlight-col"><strong>Hẹp (500nm - 600nm)</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Hiệu quả trị nám</td>
+                    <td>Chậm, cần 6-10 buổi</td>
+                    <td className="tech-highlight-col"><strong>Nhanh, chỉ 3-5 buổi</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Cảm giác điều trị</td>
+                    <td>Nóng rát, cần ủ tê</td>
+                    <td className="tech-highlight-col"><strong>Êm dịu, mát lạnh</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Tổn thương mô lành</td>
+                    <td>Có rủi ro bỏng nhẹ</td>
+                    <td className="tech-highlight-col"><strong>Không có rủi ro</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Trẻ hóa da kèm theo</td>
+                    <td>Trung bình</td>
+                    <td className="tech-highlight-col"><strong>Tăng sinh collagen cao</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- Component: Smart Skin Simulator Widget ---
+    function SkinSimulator() {
+      const [skinType, setSkinType] = useState("3"); // Fitzpatrick Type II, III, IV
+      const [skinIssue, setSkinIssue] = useState("tàn-nhang"); // tàn-nhang, nám-mảng, giãn-mao-mạch
+      const [isFiring, setIsFiring] = useState(false);
+      const [showFlash, setShowFlash] = useState(false);
+      const [isCleared, setIsCleared] = useState(false);
+      const [logs, setLogs] = useState(["Chọn loại da và tình trạng sắc tố để thiết lập thông số."]);
+
+      // Reset cleared state when input change
+      useEffect(() => {
+        setIsCleared(false);
+      }, [skinType, skinIssue]);
+
+      const skinData = {
+        "2": { name: "Type II - Sáng nhạy cảm", color: "#FCE4D6" },
+        "3": { name: "Type III - Vàng Châu Á", color: "#F4D090" },
+        "4": { name: "Type IV - Ngăm khỏe mạnh", color: "#C69C6D" }
+      };
+
+      const issueData = {
+        "tàn-nhang": {
+          name: "Tàn nhang, đốm nâu",
+          wavelength: "500 - 600 nm",
+          sessions: "2 - 3 buổi",
+          energy: "12 - 16 J/cm²",
+          improvement: "95%",
+          description: "Các đốm sắc tố melanin tích tụ nông ở tầng biểu bì da."
+        },
+        "nám-mảng": {
+          name: "Nám mảng biểu bì",
+          wavelength: "550 - 650 nm",
+          sessions: "4 - 5 buổi",
+          energy: "14 - 18 J/cm²",
+          improvement: "80 - 85%",
+          description: "Mảng hắc tố sậm màu phân bổ loang lổ do nội tiết hoặc tia UV."
+        },
+        "giãn-mao-mạch": {
+          name: "Giãn mao mạch đỏ",
+          wavelength: "500 - 600 nm",
+          sessions: "3 - 4 buổi",
+          energy: "16 - 22 J/cm²",
+          improvement: "90%",
+          description: "Các mao mạch máu li ti nổi rõ dưới da ở vùng má và cánh mũi."
+        }
+      };
+
+      const startSimulation = () => {
+        if (isFiring) return;
+        setIsFiring(true);
+        setLogs(prev => [...prev, `⚡ Đang sạc năng lượng tay cầm DPL...`]);
+
+        // Stage 1: Laser fire
+        setTimeout(() => {
+          setShowFlash(true);
+          setLogs(prev => [...prev, `🔥 PHÁT XUNG DPL: Wavelength ${issueData[skinIssue].wavelength} | Mật độ: ${issueData[skinIssue].energy}`]);
+          
+          setTimeout(() => {
+            setShowFlash(false);
+          }, 200);
+
+        }, 600);
+
+        // Stage 2: Pigment destruction
+        setTimeout(() => {
+          setIsCleared(true);
+          setLogs(prev => [
+            ...prev, 
+            `✨ Thành công: Hắc tố bị nhiệt lượng DPL phân rã.`,
+            `✔️ Hoàn thành lượt bắn xung mô phỏng. Hiệu quả cải thiện tối ưu: ${issueData[skinIssue].improvement}`
+          ]);
+          setIsFiring(false);
+        }, 1500);
+      };
+
+      return html`
+        <section className="sim-section" id="simulator">
+          <div className="container">
+            <div style=${{ textAlign: 'center' }}>
+              <span className="section-tag">Hệ thống đo lường thông minh</span>
+              <h2 className="section-title">Bản Giả Lập Điều Trị <span className="gradient-text-gold">DPL SkinLab</span></h2>
+              <p className="section-desc">
+                Trực quan hóa hoạt động của xung ánh sáng hẹp DPL MelaPulse X1 đi sâu vào các tầng da và tương tác với các sắc tố melanin.
+              </p>
+            </div>
+
+            <div className="sim-container">
+              
+              <!-- Control panel -->
+              <div className="sim-control-panel">
+                <div className="glass-card" style=${{ padding: '24px' }}>
+                  <h4 style=${{ color: 'white', marginBottom: '14px', fontSize: '1.1rem' }}>Bước 1: Chọn loại da Fitzpatrick</h4>
+                  <div className="sim-skin-grid">
+                    ${Object.entries(skinData).map(([key, value]) => html`
+                      <button 
+                        key=${key}
+                        className=${`sim-skin-btn ${skinType === key ? 'active' : ''}`}
+                        onClick=${() => {
+                          setSkinType(key);
+                          setLogs(prev => [...prev, `Đã chọn loại da: ${value.name}`]);
+                        }}
+                      >
+                        <div className="sim-skin-color-preview" style=${{ backgroundColor: value.color }}></div>
+                        <h5>${value.name.split(" - ")[0]}</h5>
+                        <span>${value.name.split(" - ")[1]}</span>
+                      </button>
+                    `)}
+                  </div>
+
+                  <h4 style=${{ color: 'white', marginTop: '24px', marginBottom: '10px', fontSize: '1.1rem' }}>Bước 2: Chọn bệnh lý sắc tố da</h4>
+                  <div className="sim-issue-selector">
+                    ${Object.entries(issueData).map(([key, value]) => html`
+                      <button
+                        key=${key}
+                        className=${`sim-issue-btn ${skinIssue === key ? 'active' : ''}`}
+                        onClick=${() => {
+                          setSkinIssue(key);
+                          setLogs(prev => [...prev, `Đã chọn tình trạng: ${value.name}`]);
+                        }}
+                      >
+                        <span>${value.name}</span>
+                        <div className="sim-issue-radio"></div>
+                      </button>
+                    `)}
+                  </div>
+
+                  <button 
+                    className="btn btn-cyan" 
+                    style=${{ width: '100%', marginTop: '24px' }}
+                    onClick=${startSimulation}
+                    disabled=${isFiring}
+                  >
+                    <${IconZap} size=${18} /> ${isFiring ? "Đang phát xung DPL..." : "Phát Xung Điều Trị DPL"}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Graphic Screen Simulation -->
+              <div className="glass-card gold-border sim-visual-board">
+                <div className="sim-board-header">
+                  <span className="sim-board-title">Bảng hiển thị quét quang học da</span>
+                  <span style=${{
+                    fontSize: '0.75rem',
+                    color: isFiring ? 'var(--color-cyan)' : 'var(--text-muted)',
+                    fontWeight: 'bold'
+                  }}>
+                    ● STATE: ${isFiring ? "FIRING LASER" : "STANDBY"}
+                  </span>
+                </div>
+
+                <div className="sim-board-screen">
+                  
+                  <!-- Skin Layers Representation -->
+                  <div className="skin-layers-container">
+                    <!-- Laser beam graphic -->
+                    <div className=${`sim-laser-beam ${isFiring ? 'firing' : ''}`}></div>
+                    
+                    <!-- Screen Flash Overlay -->
+                    <div className=${`sim-flash ${showFlash ? 'active' : ''}`}></div>
+
+                    <div className="skin-layer skin-layer-epidermis">
+                      <span className="skin-layer-name">Thượng bì (Epidermis)</span>
+                      
+                      <!-- Freckles/Capillaries dots inside upper layer -->
+                      ${!isCleared && skinIssue === 'tàn-nhang' && html`
+                        <div className="sim-target-pigment tàn-nhang" style=${{ top: '30%', left: '30%' }}></div>
+                        <div className="sim-target-pigment tàn-nhang" style=${{ top: '40%', left: '45%' }}></div>
+                        <div className="sim-target-pigment tàn-nhang" style=${{ top: '25%', left: '60%' }}></div>
+                      `}
+                      
+                      ${!isCleared && skinIssue === 'nám-mảng' && html`
+                        <div className="sim-target-pigment nám-mảng" style=${{ top: '25%', left: '35%' }}></div>
+                        <div className="sim-target-pigment nám-mảng" style=${{ top: '35%', left: '55%' }}></div>
+                      `}
+                    </div>
+                    
+                    <div className="skin-layer skin-layer-dermis">
+                      <span className="skin-layer-name">Trung bì (Dermis)</span>
+                      
+                      <!-- Red capillary lines inside dermis layer -->
+                      ${!isCleared && skinIssue === 'giãn-mao-mạch' && html`
+                        <div className="sim-target-pigment giãn-mao-mạch" style=${{ top: '40%', left: '30%' }}></div>
+                        <div className="sim-target-pigment giãn-mao-mạch" style=${{ top: '50%', left: '50%' }}></div>
+                      `}
+                    </div>
+                    
+                    <div className="skin-layer skin-layer-subcutaneous">
+                      <span className="skin-layer-name">Hạ bì (Subcutaneous)</span>
+                    </div>
+                  </div>
+
+                  <!-- Treatment parameter report card -->
+                  <div className="sim-report-card">
+                    <div className="sim-report-item">
+                      <span>Bộ lọc khuyên dùng</span>
+                      <strong className="highlight">${issueData[skinIssue].wavelength}</strong>
+                    </div>
+                    <div className="sim-report-item">
+                      <span>Mật độ năng lượng</span>
+                      <strong className="highlight">${issueData[skinIssue].energy}</strong>
+                    </div>
+                    <div className="sim-report-item">
+                      <span>Liệu trình dự kiến</span>
+                      <strong className="highlight-gold">${issueData[skinIssue].sessions}</strong>
+                    </div>
+                    <div className="sim-report-item">
+                      <span>Tỉ lệ sạch nám tàn nhang</span>
+                      <strong className="highlight-gold">${isCleared ? issueData[skinIssue].improvement : 'Chờ phân tích'}</strong>
+                    </div>
+                  </div>
+
+                  <!-- Simulation logs terminal console -->
+                  <div style=${{
+                    background: '#03050a',
+                    border: '1px solid var(--border-light)',
+                    borderRadius: '8px',
+                    padding: '12px',
+                    fontFamily: 'monospace',
+                    fontSize: '0.75rem',
+                    height: '80px',
+                    overflowY: 'auto'
+                  }}>
+                    <div style=${{ color: 'var(--text-gold)', fontWeight: 'bold', marginBottom: '4px' }}>LOG CONSOLE:</div>
+                    ${logs.slice(-3).map((log, idx) => html`
+                      <div key=${idx} style=${{
+                        color: log.startsWith('⚡') ? '#FFE8A3' : log.startsWith('✔️') ? '#10b981' : log.startsWith('🔥') ? '#00f5d4' : '#94a3b8'
+                      }}>
+                        ${log}
+                      </div>
+                    `)}
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- Component: Filter Optical Lens Carousel ---
+    function FilterCarousel() {
+      const filters = [
+        {
+          wavelength: "500nm - 600nm",
+          title: "Thấu Kính Trị Sắc Tố Nông & Mao Mạch",
+          desc: "Đặc trị tàn nhang bẩm sinh, đốm nâu đồi mồi do lão hóa và các vùng mạch máu giãn mao mạch đỏ li ti vùng mặt.",
+          color: "rgba(0, 245, 212, 0.1)",
+          borderColor: "#00f5d4",
+          specs: ["Độ sâu: Thượng bì", "Hiệu quả trung bình: 90% sau 3 buổi", "Nhiệt độ sapphire làm lạnh: -4°C"]
+        },
+        {
+          wavelength: "550nm - 650nm",
+          title: "Thấu Kính Trị Nám Biểu Bì & Thâm Sạm",
+          desc: "Chuyên dụng cho các đốm nám mảng phân bổ rộng, thâm mụn cứng đầu và đồng đều sắc tố cho làn da sạm màu.",
+          color: "rgba(245, 158, 11, 0.08)",
+          borderColor: "#f59e0b",
+          specs: ["Độ sâu: Màng đáy thượng bì", "Hiệu quả trung bình: 85% sau 4 buổi", "Nhiệt độ sapphire làm lạnh: -4°C"]
+        },
+        {
+          wavelength: "640nm - 1200nm",
+          title: "Thấu Kính Trẻ Hóa & Triệt Lông Siêu Tốc",
+          desc: "Đi sâu kích thích nguyên bào sợi tăng sinh elastin và collagen, se khít lỗ chân lông đồng thời triệt tiêu nang lông.",
+          color: "rgba(239, 68, 68, 0.08)",
+          borderColor: "#ef4444",
+          specs: ["Độ sâu: Trung bì lông", "Công dụng kép: Trẻ hóa + Triệt lông", "Tần số quét: 1 - 10Hz"]
+        },
+        {
+          wavelength: "560nm - 950nm",
+          title: "Thấu Kính Trị Mụn Kháng Viêm",
+          desc: "Sử dụng phản ứng quang động học tác động vào porphyrin của vi khuẩn P.acnes, tiêu diệt ổ viêm mụn và kiểm soát dầu thừa.",
+          color: "rgba(16, 185, 129, 0.08)",
+          borderColor: "#10b981",
+          specs: ["Độ sâu: Tuyến bã nhờn", "Công dụng: Diệt khuẩn + Kiềm dầu", "Thời gian liệu trình: 3-5 buổi"]
+        }
+      ];
+
+      return html`
+        <section className="filters-section">
+          <div className="container">
+            <div style=${{ textAlign: 'center' }}>
+              <span className="section-tag">Thấu kính quang học chuyên dụng</span>
+              <h2 className="section-title">Hệ Thống Bộ Lọc Phổ Hẹp Đa Năng</h2>
+              <p className="section-desc">
+                DPL MelaPulse X1 đi kèm trọn bộ 4 thấu kính tráng gương lọc dải sóng siêu mượt, biến đổi máy thành thiết bị thẩm mỹ đa năng.
+              </p>
+            </div>
+
+            <div className="filters-grid">
+              ${filters.map((f, i) => html`
+                <div 
+                  className="glass-card filter-card" 
+                  key=${i}
+                  style=${{ borderLeft: `4px solid ${f.borderColor}` }}
+                >
+                  <div className="filter-wave-badge" style=${{ backgroundColor: f.color, color: f.borderColor }}>
+                    Dải sóng: ${f.wavelength}
+                  </div>
+                  <h4>${f.title}</h4>
+                  <p>${f.desc}</p>
+                  
+                  <ul className="filter-spec-list">
+                    ${f.specs.map((spec, sIdx) => html`
+                      <li key=${sIdx} className="filter-spec-item">
+                        <${IconCheck} size=${12} color=${f.borderColor} />
+                        <span style=${{color: 'var(--text-muted)'}}>${spec}</span>
+                      </li>
+                    `)}
+                  </ul>
+                </div>
+              `)}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- Component: Technical Specifications ---
+    function ProductSpecs() {
+      const specs = [
+        { name: "Công nghệ cốt lõi", value: "DPL (Dynamic Pulsed Light) - Ánh sáng xung động hẹp" },
+        { name: "Dải thấu kính đi kèm", value: "500-600nm, 550-650nm, 560-950nm, 640-1200nm" },
+        { name: "Nguồn năng lượng tối đa", value: "1 - 50 J/cm² (Điều chỉnh kỹ thuật số)" },
+        { name: "Độ rộng xung quang học", value: "1 - 10 ms (Pulse width cực ngắn)" },
+        { name: "Hệ thống làm lạnh đầu máy", value: "Contact Sapphire Cooling bán dẫn tuần hoàn (-4°C đến 0°C)" },
+        { name: "Tần số phát xung nhanh", value: "1 - 10 Hz (Trượt nhanh triệt lông/trẻ hóa)" },
+        { name: "Kích thước điểm bắn (Spot Size)", value: "15 x 50 mm² (Tay cầm trị nám và mao mạch chuyên sâu)" },
+        { name: "Màn hình điều khiển", value: "LCD màu cảm ứng 10.4 inch giao diện tiếng Việt dễ dùng" },
+        { name: "Công suất nguồn máy", value: "2500 Watts (Đảm bảo máy chạy liên tục 12h không quá nhiệt)" }
+      ];
+
+      return html`
+        <section className="tech-section" id="specifications">
+          <div className="container">
+            <div style=${{ textAlign: 'center' }}>
+              <span className="section-tag">Thông số kỹ thuật y khoa</span>
+              <h2 className="section-title">Thông Số Chi Tiết Máy DPL MelaPulse X1</h2>
+              <p className="section-desc">
+                Sản phẩm được nhập khẩu nguyên chiếc, đáp ứng tiêu chuẩn nghiêm ngặt cho cơ sở Spa, Thẩm mỹ viện chuyên nghiệp.
+              </p>
+            </div>
+
+            <div className="glass-card gold-border" style=${{ maxWidth: '900px', margin: '0 auto', padding: '20px', overflowX: 'auto' }}>
+              <table className="tech-table">
+                <thead>
+                  <tr>
+                    <th style=${{ width: '40%' }}>Thông số cấu hình</th>
+                    <th style=${{ color: 'var(--color-gold)' }}>DPL MelaPulse X1 specifications</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${specs.map((s, idx) => html`
+                    <tr key=${idx}>
+                      <td><strong>${s.name}</strong></td>
+                      <td>${s.value}</td>
+                    </tr>
+                  `)}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- Component: Interactive Consultation Form & Testimonials ---
+    function OrderForm() {
+      const [formData, setFormData] = useState({
+        name: "",
+        phone: "",
+        email: "",
+        spaName: "",
+        interest: "tư-vấn-báo-giá",
+        message: "",
+        agree: true
+      });
+      const [status, setStatus] = useState("idle"); // idle, loading, success
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!formData.name || !formData.phone) {
+          alert("Vui lòng điền họ tên và số điện thoại.");
+          return;
+        }
+
+        setStatus("loading");
+        
+        // Simulate network request
+        setTimeout(() => {
+          setStatus("success");
+          setFormData({
+            name: "",
+            phone: "",
+            email: "",
+            spaName: "",
+            interest: "tư-vấn-báo-giá",
+            message: "",
+            agree: true
+          });
+        }, 1200);
+      };
+
+      const handleInput = (e) => {
+        const { name, value, type, checked } = e.target;
+        setFormData(prev => ({
+          ...prev,
+          [name]: type === 'checkbox' ? checked : value
+        }));
+      };
+
+      return html`
+        <section className="form-section" id="consultation">
+          <div className="container form-grid">
+            
+            <div className="form-info">
+              <span className="section-tag">Hợp tác & Đồng hành</span>
+              <h3>Đăng Ký Tư Vấn & Nhận <span className="gradient-text-gold">Ưu Đãi Đặc Quyền</span></h3>
+              <p>
+                DPL MelaPulse X1 hiện đang có chương trình khuyến mãi độc quyền giảm trực tiếp 15% cho 5 Spa đăng ký mua máy đầu tiên trong tháng này.
+              </p>
+              
+              <ul className="form-info-list">
+                <li className="form-info-item">
+                  <div className="form-info-icon">
+                    <${IconShield} size={20} />
+                  </div>
+                  <div className="form-info-text">
+                    <h5>Thời gian bảo hành</h5>
+                    <p>Bảo hành vàng 24 tháng toàn quốc</p>
+                  </div>
+                </li>
+                <li className="form-info-item">
+                  <div className="form-info-icon">
+                    <${IconAward} size={20} />
+                  </div>
+                  <div className="form-info-text">
+                    <h5>Chính sách vận chuyển</h5>
+                    <p>Miễn phí giao hàng & lắp đặt tận nơi</p>
+                  </div>
+                </li>
+                <li className="form-info-item">
+                  <div className="form-info-icon">
+                    <${IconZap} size={20} />
+                  </div>
+                  <div className="form-info-text">
+                    <h5>Đào tạo chuyển giao</h5>
+                    <p>Cấp chứng chỉ & giáo trình lâm sàng từ bác sĩ chuyên khoa</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Form Lead Box -->
+            <div className="glass-card gold-border lead-form-box">
+              ${status === 'success' ? html`
+                <div style=${{ textAlign: 'center', padding: '40px 0' }}>
+                  <div style=${{
+                    width: '60px', height: '60px', borderRadius: '50%',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)', color: 'var(--success)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    margin: '0 auto 24px auto', border: '2px solid var(--success)'
+                  }}>
+                    <${IconCheck} size=${32} />
+                  </div>
+                  <h4 style=${{ color: 'white', fontSize: '1.5rem', marginBottom: '12px' }}>Đăng Ký Thành Công!</h4>
+                  <p style=${{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>
+                    Yêu cầu báo giá và phác đồ chuyển giao công nghệ DPL đã được tiếp nhận. Đội ngũ bác sĩ/chuyên viên kỹ thuật sẽ liên hệ lại qua số điện thoại của quý khách trong vòng 15 phút.
+                  </p>
+                  <button 
+                    onClick=${() => setStatus("idle")} 
+                    className="btn btn-primary" 
+                    style=${{ marginTop: '24px' }}
+                  >
+                    Quay lại
+                  </button>
+                </div>
+              ` : html`
+                <form className="lead-form" onSubmit=${handleSubmit}>
+                  <div className="form-group">
+                    <label htmlFor="name">Họ và tên của bạn *</label>
+                    <input 
+                      type="text" 
+                      id="name"
+                      name="name" 
+                      className="form-input" 
+                      placeholder="Nguyễn Văn A" 
+                      required
+                      value=${formData.name}
+                      onChange=${handleInput}
+                    />
+                  </div>
+                  
+                  <div className="form-group">
+                    <label htmlFor="phone">Số điện thoại liên hệ *</label>
+                    <input 
+                      type="tel" 
+                      id="phone"
+                      name="phone" 
+                      className="form-input" 
+                      placeholder="09xx xxx xxx" 
+                      required
+                      value=${formData.phone}
+                      onChange=${handleInput}
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="spaName">Tên cơ sở Spa / Thẩm mỹ viện</label>
+                    <input 
+                      type="text" 
+                      id="spaName"
+                      name="spaName" 
+                      className="form-input" 
+                      placeholder="Lyna Beauty Spa"
+                      value=${formData.spaName}
+                      onChange=${handleInput}
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="interest">Bạn đang cần tìm hiểu?</label>
+                    <select 
+                      id="interest"
+                      name="interest" 
+                      className="form-input" 
+                      style=${{background: '#0c1122'}}
+                      value=${formData.interest}
+                      onChange=${handleInput}
+                    >
+                      <option value="tư-vấn-báo-giá">Tư vấn báo giá máy & ưu đãi giảm 15%</option>
+                      <option value="trải-nghiệm-thử">Đăng ký trải nghiệm máy trực tiếp</option>
+                      <option value="chuyển-giao-công-nghệ">Hỏi đáp chính sách chuyển giao & đào tạo</option>
+                    </select>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="message">Ghi chú hoặc yêu cầu riêng</label>
+                    <textarea 
+                      id="message"
+                      name="message" 
+                      className="form-input" 
+                      placeholder="VD: Cần chuyển giao gấp tại Đà Nẵng..."
+                      value=${formData.message}
+                      onChange=${handleInput}
+                    ></textarea>
+                  </div>
+
+                  <label className="form-checkbox-group">
+                    <input 
+                      type="checkbox" 
+                      name="agree" 
+                      checked=${formData.agree}
+                      onChange=${handleInput}
+                    />
+                    <div className="form-checkbox-custom"></div>
+                    <span>Tôi đồng ý nhận điện thoại tư vấn y khoa và bảo hành từ MelaPulse.</span>
+                  </label>
+
+                  <button 
+                    type="submit" 
+                    className="btn btn-primary"
+                    disabled=${status === 'loading'}
+                  >
+                    ${status === 'loading' ? "Đang gửi đăng ký..." : "Gửi Đăng Ký Tư Vấn Ngay"}
+                  </button>
+                </form>
+              `}
+            </div>
+
+          </div>
+        </section>
+      `;
+    }
+
+    // --- Component: FAQ (Accordions) ---
+    function FAQ() {
+      const [activeIndex, setActiveIndex] = useState(null);
+
+      const faqs = [
+        {
+          q: "Công nghệ DPL xung hẹp khác gì so với công nghệ laser trị nám thường?",
+          a: "Laser trị nám thông thường (như Q-Switched ND Yag) tác động lực cơ học quang âm cường độ mạnh để phá vỡ sắc tố dưới da, thường có độ châm chích và dễ gây đỏ rát, bong vảy. Trong khi đó, DPL (Dynamic Pulsed Light) sử dụng xung ánh sáng phổ hẹp tác động quang nhiệt nhẹ nhàng, làm đông đặc và đào thải sắc tố tự nhiên mà không phá hủy cấu trúc da, tuyệt đối an toàn và không cần nghỉ dưỡng."
+        },
+        {
+          q: "Mất bao nhiêu buổi điều trị để thấy được hiệu quả rõ rệt?",
+          a: "Đối với tàn nhang và đốm nâu nông ở thượng bì, khách hàng sẽ thấy cải thiện từ 70% đến 90% chỉ sau 1 đến 2 buổi điều trị DPL. Đối với các ca nám mảng phức tạp hoặc nám nội tiết, liệu trình tiêu chuẩn kéo dài từ 3 đến 5 buổi (mỗi buổi cách nhau 3-4 tuần) để trả lại làn da đều màu nhất."
+        },
+        {
+          q: "Chính sách bảo hành và chuyển giao công nghệ cho spa ở tỉnh như thế nào?",
+          a: "MelaPulse hỗ trợ bảo hành chính hãng 24 tháng toàn quốc. Chúng tôi có đội ngũ kỹ sư hỗ trợ bảo trì định kỳ. Đặc biệt, khi mua máy DPL MelaPulse X1, chuyên viên y khoa của chúng tôi sẽ đến tận spa của bạn để đào tạo lâm sàng, bàn giao giáo trình trị nám chuẩn y khoa và cấp chứng chỉ đào tạo hoàn toàn miễn phí."
+        },
+        {
+          q: "Thiết bị có dễ vận hành đối với kỹ thuật viên mới không?",
+          a: "Cực kỳ đơn giản. Máy được tích hợp giao diện điều khiển tiếng Việt thông minh. Hệ thống máy tự động gợi ý mật độ năng lượng, độ rộng xung và chọn thấu kính phù hợp ngay khi kỹ thuật viên chọn tình trạng da của khách hàng trên màn hình cảm ứng LCD."
+        }
+      ];
+
+      const toggleFAQ = (index) => {
+        setActiveIndex(activeIndex === index ? null : index);
+      };
+
+      return html`
+        <section className="faq-section" id="faq">
+          <div className="container">
+            <div style=${{ textAlign: 'center' }}>
+              <span className="section-tag">Giải đáp thắc mắc</span>
+              <h2 className="section-title">Câu Hỏi Thường Gặp</h2>
+              <p className="section-desc">
+                Tổng hợp giải đáp các vấn đề kỹ thuật và chính sách kinh doanh dòng máy DPL dành cho các chủ spa.
+              </p>
+            </div>
+            
+            <div className="faq-container">
+              ${faqs.map((faq, idx) => {
+                const isActive = activeIndex === idx;
+                return html`
+                  <div className=${`faq-item ${isActive ? "active" : ""}`} key=${idx}>
+                    <button 
+                      className="faq-question" 
+                      onClick=${() => toggleFAQ(idx)}
+                      aria-expanded=${isActive}
+                      id=${`faq-btn-${idx}`}
+                    >
+                      ${faq.q}
+                      <span className="faq-icon-wrapper" aria-hidden="true">
+                        <${IconChevronDown} size=${18} />
+                      </span>
+                    </button>
+                    <div className="faq-answer-container" style=${{ maxHeight: isActive ? '300px' : '0px' }}>
+                      <div className="faq-answer">
+                        ${faq.a}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              })}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // --- Component: Footer ---
+    function Footer() {
+      return html`
+        <footer className="footer">
+          <div className="container">
+            <div className="footer-grid">
+              
+              <div className="footer-brand">
+                <h2>MelaPulse<span>X1</span></h2>
+                <p>Nền tảng công nghệ ánh sáng thẩm mỹ y khoa Đức, giải pháp hoàn hảo tối ưu hóa doanh thu điều trị nám cho Spa toàn quốc.</p>
+                <div className="footer-socials">
+                  <a href="#" className="footer-social-link" aria-label="Facebook">FB</a>
+                  <a href="#" className="footer-social-link" aria-label="Youtube">YT</a>
+                  <a href="#" className="footer-social-link" aria-label="Zalo">ZL</a>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="footer-links-title">Liên Kết Nhanh</h4>
+                <ul className="footer-links">
+                  <li><a href="#technology" className="footer-link">Công nghệ DPL</a></li>
+                  <li><a href="#clinical-results" className="footer-link">Kết quả lâm sàng</a></li>
+                  <li><a href="#simulator" className="footer-link">Giả lập soi da</a></li>
+                  <li><a href="#specifications" className="footer-link">Thông số máy</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="footer-links-title">Chính Sách Spa</h4>
+                <ul className="footer-links">
+                  <li><a href="#" className="footer-link">Chính sách bảo hành</a></li>
+                  <li><a href="#" className="footer-link">Giao hàng & Lắp đặt</a></li>
+                  <li><a href="#" className="footer-link">Đào tạo lâm sàng</a></li>
+                  <li><a href="#" className="footer-link">Chương trình trả góp 0%</a></li>
+                </ul>
+              </div>
+
+              <div className="footer-newsletter">
+                <h3>Đăng ký nhận tài liệu y khoa</h3>
+                <p>Nhận các phác đồ trị nám chuyên sâu bằng DPL từ bác sĩ da liễu hàng đầu.</p>
+                <div className="footer-newsletter-form">
+                  <input
+                    type="email"
+                    placeholder="Email của spa..."
+                    className="form-input"
+                    style=${{padding: '10px 14px', fontSize: '0.85rem'}}
+                  />
+                  <button className="footer-newsletter-btn">Đăng ký</button>
+                </div>
+              </div>
+
+            </div>
+
+            <div className="footer-bottom">
+              <p>&copy; 2026 MelaPulse Medical Inc. Mọi quyền được bảo hộ.</p>
+              <div style=${{ display: 'flex', gap: '24px' }}>
+                <a href="#" className="footer-link">Điều khoản dịch vụ</a>
+                <a href="#" className="footer-link">Chính sách bảo mật</a>
+              </div>
+            </div>
+
+          </div>
+        </footer>
+      `;
+    }
+
+    // --- Component: Main App ---
+    function App() {
+      return html`
+        <${Fragment}>
+          <${Navbar} />
+          <main>
+            <${Hero} />
+            <${TechnologyOverview} />
+            <${BeforeAfterSlider} />
+            <${SkinSimulator} />
+            <${FilterCarousel} />
+            <${ProductSpecs} />
+            <${OrderForm} />
+            <${FAQ} />
+          </main>
+          <${Footer} />
+        </${Fragment}>
+      `;
+    }
+
+    // Render the React application
+    const rootElement = document.getElementById("root");
+    const root = ReactDOM.createRoot(rootElement);
+    root.render(html`<${App} />`);
+  </script>
+</body>
+</html>
